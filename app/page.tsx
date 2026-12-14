@@ -50,19 +50,27 @@ const STATS = [
 const PROJECTS = [
   {
     name: "GoalPulse",
-    kind: "Event-driven backend",
+    // no public GoalPulse repo yet; falls back to the profile
+    repo: "https://github.com/AshikaSth",
+    // covers render as a CSS background, so a missing file just shows the plain card
+    cover: "/assets/projects/goalpulse.jpg",
+    kind: "Event-driven website",
     desc: "Event-driven Rails backend with audit logging through AWS SQS and background jobs on Sidekiq, containerized with Docker and run locally against LocalStack.",
     tags: ["Ruby on Rails", "Sidekiq", "AWS SQS", "Docker", "LocalStack"],
   },
   {
     name: "Bill Splitter",
-    kind: "Full-stack web app",
-    desc: "DRF API for authentication, groups, invites, expenses and settlements, with a Next.js and TypeScript frontend. Passwords hashed with bcrypt and input validated with Zod.",
-    tags: ["Django", "DRF", "Next.js", "TypeScript", "Zod", "bcrypt"],
+    repo: "https://github.com/AshikaSth/Vibhaajan",
+    cover: "/assets/projects/bill-splitter.jpg",
+    kind: "Expense-sharing website",
+    desc: "DRF API for authentication, groups, invites, expenses and settlements, with a Next.js and TypeScript frontend. JWT authentication in secure cookies and input validated with Zod.",
+    tags: ["Django", "DRF", "Next.js", "TypeScript", "Zod", "JWT"],
   },
   {
     name: "Weather Scraper",
-    kind: "Data pipeline",
+    repo: "https://github.com/AshikaSth/Weather_scraping",
+    cover: "/assets/projects/weather-scraper.jpg",
+    kind: "Weather analytics website",
     desc: "Automated weather data collection with Selenium and Celery, processed with Pandas and visualized as time-series charts in Chart.js.",
     tags: ["Python", "Selenium", "Celery", "Pandas", "Chart.js", "Docker"],
   },
@@ -111,7 +119,7 @@ const CERTS: {
 }[] = [
   {
     issuer: "Amazon Web Services", title: "AWS Certified Solutions Architect – Associate", code: "SAA-C03", issued: "Issued July 2026",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
+    logo: "/assets/aws.svg",
     meta: "Amazon Web Services · SAA-C03 · Issued July 12, 2026 · Expires July 12, 2029",
     link: AWS_VERIFY_URL, linkLabel: "Verify on AWS", copy: AWS_VALIDATION, view: <AwsCert />,
   },
@@ -494,11 +502,11 @@ export default function Home() {
                         onFocus={(e) => hoverOK.current && openProj(i, e.currentTarget.parentElement!)}
                         onBlur={() => hoverOK.current && setProj(null)}
                         onClick={(e) => { if (!(e.target as Element).closest("a")) toggleProj(i, e.currentTarget.parentElement!); }}
-                        style={{ position: "absolute", top: open ? -12 : 0, left: open ? -proj!.l : 0, right: open ? -proj!.r : 0, minHeight: 300, boxSizing: "border-box", display: "flex", flexDirection: "column", gap: 20, padding: open ? "26px 30px" : 24, background: "#151515", border: `1px solid ${open ? ORANGE : "#262626"}`, borderRadius: open ? 24 : 20, boxShadow: open ? "0 30px 80px rgba(0,0,0,0.65), 0 0 0 1px rgba(242,112,61,0.15)" : "0 0 0 rgba(0,0,0,0)", cursor: "pointer", transition: `top ${t},left ${t},right ${t},padding ${t},border-radius ${t},box-shadow .5s ease,border-color .3s ease` }}
+                        style={{ position: "absolute", top: open ? -12 : 0, left: open ? -proj!.l : 0, right: open ? -proj!.r : 0, minHeight: 300, boxSizing: "border-box", display: "flex", flexDirection: "column", gap: 20, padding: open ? "26px 30px" : 24, background: `linear-gradient(180deg, rgba(21,21,21,0.15) 0%, rgba(21,21,21,0.7) 45%, #151515 80%), url(${p.cover}) center top / cover no-repeat, #151515`, border: `1px solid ${open ? ORANGE : "#262626"}`, borderRadius: open ? 24 : 20, boxShadow: open ? "0 30px 80px rgba(0,0,0,0.65), 0 0 0 1px rgba(242,112,61,0.15)" : "0 0 0 rgba(0,0,0,0)", cursor: "pointer", transition: `top ${t},left ${t},right ${t},padding ${t},border-radius ${t},box-shadow .5s ease,border-color .3s ease` }}
                       >
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                           <span style={{ fontSize: 13, letterSpacing: "0.12em", color: "#7d7d78" }}>{String(i + 1).padStart(2, "0")}</span>
-                          <a href="https://github.com/AshikaSth" target="_blank" rel="noopener" aria-label={`${p.name} on GitHub`} className="icon-btn" style={{ width: 36, height: 36, borderRadius: 10, border: "1px solid #2a2a2a", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                          <a href={p.repo} target="_blank" rel="noopener" aria-label={`${p.name} on GitHub`} className="icon-btn" style={{ width: 36, height: 36, borderRadius: 10, border: "1px solid #2a2a2a", display: "flex", alignItems: "center", justifyContent: "center" }}>
                             <Icon name="github" size={18} color="#f2f2f0" />
                           </a>
                         </div>
